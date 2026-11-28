@@ -2,7 +2,7 @@ name: Build share image
 on:
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/og.yml']
+    paths: ['.github/workflows/og.yml', 'img/logo.svg']
 permissions:
   contents: write
 jobs:
@@ -10,26 +10,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install pillow
-      - name: Render og-logo.jpg (full logo on dark background)
+      - name: Render high-resolution og-logo.jpg from the vector logo
         run: |
+          rsvg-convert -h 940 img/logo.svg -o /tmp/logo.png
           python - <<'PY'
           from PIL import Image, ImageDraw, ImageFilter
-          W,H=1200,630
+          W,H=2400,1260
           bg=Image.new('RGB',(W,H),(11,11,12))
-          g=Image.new('L',(W,H),0);ImageDraw.Draw(g).ellipse((W/2-420,H/2-300,W/2+420,H/2+300),fill=60)
-          g=g.filter(ImageFilter.GaussianBlur(140))
+          g=Image.new('L',(W,H),0);ImageDraw.Draw(g).ellipse((W/2-840,H/2-600,W/2+840,H/2+600),fill=64)
+          g=g.filter(ImageFilter.GaussianBlur(280))
           bg=Image.composite(Image.new('RGB',(W,H),(201,162,77)),bg,g)
-          logo=Image.open('img/lockup.png').convert('RGBA')
-          r=min(520/logo.width,500/logo.height);logo=logo.resize((round(logo.width*r),round(logo.height*r)),Image.LANCZOS)
+          logo=Image.open('/tmp/logo.png').convert('RGBA')
           bg.paste(logo,((W-logo.width)//2,(H-logo.height)//2),logo)
-          bg.save('img/og-logo.jpg',quality=85,optimize=True,progressive=True)
+          bg.save('img/og-logo.jpg',quality=93,optimize=True,progressive=True,subsampling=0)
           PY
       - run: |
           git config user.name "albandrihail"
           git config user.email "albandri.hail.sa@gmail.com"
           git add img/og-logo.jpg
-          git commit -m "Add full-logo share image" || echo "no changes"
+          git commit -m "Render high-resolution share image" || echo "no changes"
           git push
