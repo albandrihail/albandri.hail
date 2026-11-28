@@ -728,12 +728,20 @@ p,li,.lead{text-wrap:pretty}
  .copy .dev{width:100%;margin-top:14px!important}
 }
 .wa.foot{opacity:0;transform:scale(.6);pointer-events:none}
+/* preloader v2: grey wordmark */
+#pre .plogo{position:relative;overflow:hidden;line-height:0}
+#pre .plogo img{width:200px;filter:grayscale(1) brightness(1.35) contrast(.9);opacity:.8;animation:preIn 1.2s cubic-bezier(.2,.8,.2,1) both}
+#pre .plogo img{animation:preIn 1.2s cubic-bezier(.2,.8,.2,1) both,prePulse 1.8s 1.2s ease-in-out infinite}
+@keyframes prePulse{50%{opacity:.5}}
+#pre .bar{width:150px;background:rgba(255,255,255,.08)}
+#pre .bar i{background:linear-gradient(90deg,#6d6d6d,#c9c9c9)}
+@media(max-width:700px){#pre .plogo img{width:170px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"مؤسسة البندري للمقاولات","alternateName":"Albandri Contracting","telephone":"+966534336000","email":"albandri.hail.sa@gmail.com","hasMap":"https://maps.app.goo.gl/aegte6jUumRJiEco7","address":{"@type":"PostalAddress","addressLocality":"حائل","addressCountry":"SA"},"areaServed":"SA","identifier":"7055477165"}</script>
 </head>
 <body>
 <a class="skip" href="#about">تخطَّ إلى المحتوى</a>
-<div id="pre"><div class="pw"><img src="img/lockup.png" alt=""><div class="bar"><i></i></div></div></div>
+<div id="pre"><div class="pw"><div class="plogo"><img src="img/word.png" alt="البندري للمقاولات"></div><div class="bar"><i></i></div></div></div>
 <div id="prog"></div><div id="glow"></div><div id="dot"></div>
 
 <header id="hd">
