@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://albandrihail.github.io/albandri.hail/sitemap.xml
