@@ -1,0 +1,35 @@
+name: Build share image
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/og.yml']
+permissions:
+  contents: write
+jobs:
+  og:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow
+      - name: Render og-logo.jpg (full logo on dark background)
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageDraw, ImageFilter
+          W,H=1200,630
+          bg=Image.new('RGB',(W,H),(11,11,12))
+          g=Image.new('L',(W,H),0);ImageDraw.Draw(g).ellipse((W/2-420,H/2-300,W/2+420,H/2+300),fill=60)
+          g=g.filter(ImageFilter.GaussianBlur(140))
+          bg=Image.composite(Image.new('RGB',(W,H),(201,162,77)),bg,g)
+          logo=Image.open('img/lockup.png').convert('RGBA')
+          r=min(520/logo.width,500/logo.height);logo=logo.resize((round(logo.width*r),round(logo.height*r)),Image.LANCZOS)
+          bg.paste(logo,((W-logo.width)//2,(H-logo.height)//2),logo)
+          bg.save('img/og-logo.jpg',quality=85,optimize=True,progressive=True)
+          PY
+      - run: |
+          git config user.name "albandrihail"
+          git config user.email "albandri.hail.sa@gmail.com"
+          git add img/og-logo.jpg
+          git commit -m "Add full-logo share image" || echo "no changes"
+          git push
