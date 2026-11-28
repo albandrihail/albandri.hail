@@ -712,6 +712,21 @@ p,li,.lead{text-wrap:pretty}
 @media(max-width:700px){.hs-in{padding-left:66px!important}}
 .skip{position:fixed;top:-60px;right:16px;z-index:3000;background:var(--gold);color:#111;padding:10px 18px;border-radius:6px;font-weight:700}.skip:focus{top:12px}
 .copy .dev{display:block;margin-top:8px;font-size:13px;color:#6f6a60}.copy .dev a{color:var(--gold);font-weight:600}.copy .dev a:hover{color:var(--gold2)}
+/* footer v2 */
+.copy{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;line-height:1.8}
+.copy .sep{color:var(--gold);opacity:.6}
+.copy .c2{color:inherit}.copy .c2:hover{color:var(--gold2)}
+.copy .dev{flex-basis:100%;margin-top:6px!important;padding-top:14px;border-top:1px solid rgba(255,255,255,.06)}
+@media(max-width:700px){
+ footer{padding-top:44px}
+ .ft{gap:28px}.ft img{height:96px}
+ .ft nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+ .ft nav a{display:block;text-align:center;padding:12px 8px;border:1px solid rgba(201,162,77,.18);border-radius:8px;background:rgba(255,255,255,.02);font-size:14.5px;color:#cfc8b8}
+ .copy{flex-direction:column;gap:2px;margin-top:30px;font-size:13.5px}
+ .copy .sep{display:none}
+ .copy .dev{width:100%;margin-top:14px!important}
+}
+.wa.foot{opacity:0;transform:scale(.6);pointer-events:none}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"مؤسسة البندري للمقاولات","alternateName":"Albandri Contracting","telephone":"+966534336000","email":"albandri.hail.sa@gmail.com","hasMap":"https://maps.app.goo.gl/aegte6jUumRJiEco7","address":{"@type":"PostalAddress","addressLocality":"حائل","addressCountry":"SA"},"areaServed":"SA","identifier":"7055477165"}</script>
 </head>
@@ -1037,7 +1052,7 @@ p,li,.lead{text-wrap:pretty}
       <img loading="lazy" decoding="async" src="img/lockup.png" alt="مؤسسة البندري للمقاولات">
       <nav><a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#sectors">القطاعات</a><a href="#works">إنجازاتنا</a><a href="#journey">رحلة مشروعك</a><a href="#transform">قبل وبعد</a><a href="#faq">الأسئلة الشائعة</a><a href="#contact">تواصل معنا</a></nav>
     </div>
-    <div class="copy">© 2026 مؤسسة البندري للمقاولات — <a href="https://maps.app.goo.gl/aegte6jUumRJiEco7" target="_blank" rel="noopener">حائل، المملكة العربية السعودية</a><span class="dev">تطوير <a href="https://ismueilosman.com/" target="_blank" rel="noopener">إسماعيل عثمان</a></span></div>
+    <div class="copy"><span class="c1">© 2026 مؤسسة البندري للمقاولات</span><span class="sep">•</span><a class="c2" href="https://maps.app.goo.gl/aegte6jUumRJiEco7" target="_blank" rel="noopener">حائل، المملكة العربية السعودية</a><span class="dev">تطوير <a href="https://ismueilosman.com/" target="_blank" rel="noopener">إسماعيل عثمان</a></span></div>
   </div>
 </footer>
 
@@ -1210,5 +1225,6 @@ p,li,.lead{text-wrap:pretty}
   if(!('IntersectionObserver' in window)){document.querySelectorAll('.rv,.wipe').forEach(function(el){el.classList.add('in')})}
 })();
 </script>
+<script>(function(){var w=document.getElementById('waBtn'),f=document.querySelector('footer');if(w&&f&&'IntersectionObserver' in window)new IntersectionObserver(function(e){w.classList.toggle('foot',e[0].isIntersecting)}).observe(f)})();</script>
 </body>
 </html>
